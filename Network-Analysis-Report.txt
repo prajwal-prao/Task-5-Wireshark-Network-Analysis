@@ -1,0 +1,126 @@
+﻿TASK 5 - NETWORK TRAFFIC CAPTURE AND ANALYSIS
+Cybersecurity Internship - Elevate Labs
+Author: Prajwal P Rao
+
+========================================
+1. EXECUTIVE SUMMARY
+========================================
+
+Successfully captured and analyzed 22 network packets
+using Wireshark in a controlled virtual network.
+
+Four protocols were analyzed: ARP, ICMP, TCP and HTTP.
+Additional security analysis demonstrated the risks
+of unencrypted HTTP communication.
+
+========================================
+2. CAPTURE RESULTS
+========================================
+
+Capture Interface : VMware VMnet8
+Windows IP        : 192.168.238.1
+Kali Linux IP     : 192.168.238.130
+Total Packets     : 22
+Captured Bytes    : 1678
+Capture Drops     : 0
+Ping Packet Loss  : 0%
+
+========================================
+3. PROTOCOL ANALYSIS
+========================================
+
+ARP:
+Packets: 4
+Percentage: 18.2%
+Finding: Successful IP-to-MAC address resolution.
+
+ICMP:
+Packets: 8
+Percentage: 36.4%
+Finding: Four echo requests and four echo replies.
+
+TCP:
+Packets: 10
+Percentage: 45.5%
+Finding: Successful TCP three-way handshake.
+
+HTTP:
+Packets: 2
+Percentage: 9.1%
+Finding: Successful GET request and 200 OK response.
+
+Note: HTTP packets are included in the TCP count.
+
+========================================
+4. TCP HANDSHAKE ANALYSIS
+========================================
+
+Packet 13: SYN
+Packet 14: SYN-ACK
+Packet 15: ACK
+
+Client Port: 50518
+Server Port: 8080
+
+Result: TCP connection successfully established.
+
+========================================
+5. SECURITY FINDINGS
+========================================
+
+Finding 1: Unencrypted HTTP Communication
+Risk: Sensitive information could be intercepted.
+Evidence: Readable content using Follow TCP Stream.
+Recommendation: Use HTTPS with validated certificates.
+
+Finding 2: Server Information Disclosure
+Risk: Server version information can assist reconnaissance.
+Evidence: Python HTTP server information in HTTP headers.
+Recommendation: Minimize unnecessary server information.
+
+Finding 3: ARP Security Limitations
+Risk: ARP is susceptible to spoofing on local networks.
+Recommendation: Use appropriate network protections.
+Note: ARP spoofing was not performed or detected.
+
+========================================
+6. CONVERSATION ANALYSIS
+========================================
+
+Windows to Kali: 9 packets, 662 bytes.
+Kali to Windows: 9 packets, 812 bytes.
+
+Total IPv4 packets: 18
+Total conversation bytes: 1474
+Conversation duration: 8.6353 seconds.
+
+========================================
+7. SAFETY AND CLEANUP
+========================================
+
+Only authorized local lab traffic was captured.
+No personal credentials were collected.
+No firewall settings were modified.
+The temporary HTTP server was stopped.
+
+========================================
+8. LIMITATIONS
+========================================
+
+This was a small controlled laboratory experiment.
+DNS, UDP and TLS were not tested.
+No malicious traffic was intentionally generated.
+This is not a comprehensive security assessment.
+
+========================================
+9. CONCLUSION
+========================================
+
+Successfully demonstrated packet capturing,
+protocol filtering, TCP handshake analysis,
+HTTP plaintext inspection and network statistics.
+
+The experiment improved practical understanding
+of network communication and cybersecurity.
+
+STATUS: PRACTICAL EXPERIMENT COMPLETED
